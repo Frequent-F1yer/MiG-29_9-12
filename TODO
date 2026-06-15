@@ -12,3 +12,18 @@ add engine rumble for interior view
 add afterburner rumble for interior view
 add vacuum sound for when intakes are using upper louvres
 add lightmap for cockpit and fuselage
+
+Fix sound initialization problem in FGFS 2024 - open
+
+Add Emesary damage scripts - done (OPRF versions: 
+                                   "armament-notification" = 1.1.0, 
+                                   "geo-bridged-transmitter" = 1.0.1, 
+                                   "damage" = 1.4.14, 
+                                   "missile-code" = 1.2.4)
+Add OPRF combat event log in menu - done
+Convert MP message ON/OFF switch from chat to OPRF/Emesary - already done before
+Define an impact_report in missile_code.nas - already done upstream (1.2.4)
+Set up an impact listener function in weapons.nas - already done before
+Make sure the impact listener function finds the target MP aircraft and sends an "mhit" ArmamentNotification - done
+Define a <d-config> section in -set.xml or its included parts (used in damage.nas) - done
+
