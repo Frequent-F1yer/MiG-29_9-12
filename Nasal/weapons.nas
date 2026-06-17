@@ -102,8 +102,18 @@ setlistener("/ai/models/model-impact", impact_listener, 0, 0);
 
 var hitmessage = func(typeOrd) {
   var phrase = typeOrd ~ " hit: " ~ hit_callsign ~ ": " ~ hits_count ~ " hits";
+  # print("hitmessage(): " ~ phrase);
   if (getprop("payload/armament/msg") == 1) {
-    defeatSpamFilter(phrase);
+    #armament.defeatSpamFilter(phrase);
+    var msg = notifications.ArmamentNotification.new("mhit", 4, -1*(damage.shells[typeOrd][0]+1));
+    msg.RelativeAltitude = 0;
+    msg.Bearing = 0;
+    msg.Distance = hits_count;
+    msg.RemoteCallsign = hit_callsign;
+    notifications.hitBridgedTransmitter.NotifyAll(msg);
+    var str = "You hit "~hit_callsign~" with "~typeOrd~", "~hits_count~" times.";
+    damage.damageLog.push(str);
+    print("hitmessage(): " ~ str);
   } else {
     setprop("/sim/messages/atc", phrase);
   }
