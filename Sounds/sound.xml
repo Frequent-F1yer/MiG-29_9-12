@@ -15,6 +15,10 @@
    <mode>looped</mode>
    <condition>
     <property>sim/current-view/internal</property>
+    <property>engines/engine[0]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not> 
    </condition>
    <volume>
     <property>/engines/engine[0]/n2</property>
@@ -45,6 +49,10 @@
    <mode>looped</mode>
    <condition>
     <property>sim/current-view/internal</property>
+    <property>engines/engine[1]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
    </condition>
    <volume>
     <property>/engines/engine[1]/n2</property>
@@ -80,8 +88,10 @@
    <path>Aircraft/MiG-29_9-12/Sounds/base/thrust_front.wav</path>
    <mode>looped</mode>
    <condition>
+    <property>engines/engine[0]/running</property>
     <not>
      <property>sim/current-view/internal</property>
+     <property>engines/engine/out-of-fuel</property>
     </not>
    </condition>
    <volume>
@@ -108,8 +118,10 @@
    <path>Aircraft/MiG-29_9-12/Sounds/base/thrust_front.wav</path>
    <mode>looped</mode>
    <condition>
+    <property>engines/engine[1]/running</property>
     <not>
      <property>sim/current-view/internal</property>
+     <property>engines/engine/out-of-fuel</property>
     </not>
    </condition>
    <volume>
@@ -141,6 +153,12 @@
    <name>Engine3</name>
    <path>Sounds/jet.wav</path>
    <mode>looped</mode>
+   <condition>
+    <property>engines/engine[2]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
+   </condition>
    <volume>
     <property>/mig29/systems/engines/Sn2_GTDE</property>
     <factor>0.012</factor>
@@ -159,6 +177,12 @@
    <name>Engine1</name>
    <path>Aircraft/MiG-29_9-12/Sounds/engines/RD-33_cleaned_cropped.wav</path>
    <mode>looped</mode>
+   <condition>
+    <property>engines/engine[0]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
+   </condition>   
    <volume>
     <property>/mig29/systems/engines/Sn2_Left</property>
     <factor>0.002</factor>
@@ -174,6 +198,12 @@
    <name>Engine2</name>
    <path>Aircraft/MiG-29_9-12/Sounds/engines/RD-33_cleaned_cropped.wav</path>
    <mode>looped</mode>
+   <condition>
+    <property>engines/engine[1]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
+   </condition>
    <volume>
     <property>/mig29/systems/engines/Sn2_Right</property>
     <factor>0.002</factor>
@@ -190,6 +220,12 @@
    <name>thrust_1</name>
    <path>Aircraft/MiG-29_9-12/Sounds/base/thrust_no_mids.wav</path>
    <mode>looped</mode>
+   <condition>
+    <property>engines/engine[0]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
+   </condition> 
    <volume>
     <property>/engines/engine[0]/n2</property>
     <factor>0.013</factor>
@@ -200,6 +236,12 @@
    <name>thrust_2</name>
    <path>Aircraft/MiG-29_9-12/Sounds/base/thrust_no_mids.wav</path>
    <mode>looped</mode>
+   <condition>
+    <property>engines/engine[1]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
+   </condition> 
    <volume>
     <property>/engines/engine[1]/n2</property>
     <factor>0.013</factor>
@@ -221,6 +263,12 @@
    <name>thrust_MIL_1</name>
    <path>Aircraft/MiG-29_9-12/Sounds/base/thrust_max.wav</path>
    <mode>looped</mode>
+   <condition>
+    <property>engines/engine[0]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
+   </condition>
    <volume>
     <property>engines/engine[0]/n2</property>
     <factor>0.006</factor>
@@ -259,6 +307,12 @@
    <name>thrust_MIL_2</name>
    <path>Aircraft/MiG-29_9-12/Sounds/base/thrust_max.wav</path>
    <mode>looped</mode>
+   <condition>
+    <property>engines/engine[1]/running</property>
+    <not>
+     <property>engines/engine/out-of-fuel</property>
+    </not>
+   </condition>
    <volume>
     <property>/engines/engine[1]/n2</property>
     <factor>0.006</factor>
@@ -301,6 +355,10 @@
    <path>Aircraft/MiG-29_9-12/Sounds/base/afterburner_distance.wav</path>
    <mode>looped</mode>
    <condition>
+    <or>
+     <property>engines/engine[0]/running</property>
+     <property>engines/engine[1]/running</property>
+    </or>
     <not>
       <property>sim/current-view/internal</property>
     </not>

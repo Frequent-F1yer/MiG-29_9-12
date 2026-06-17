@@ -13,7 +13,7 @@ add afterburner rumble for interior view
 add vacuum sound for when intakes are using upper louvres
 add lightmap for cockpit and fuselage
 
-Fix sound initialization problem in FGFS 2024 - open
+Fix sound initialization problem in FGFS 2024 - done
 
 Add Emesary damage scripts - done (OPRF versions: 
                                    "armament-notification" = 1.1.0, 
